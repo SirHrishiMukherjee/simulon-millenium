@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OBT Resonance Lab • Millennium Integrator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <!-- Absolute CDN URL, no leading slash -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">OBT Resonance Lab</div>
+  <div class="subtitle">Millennium Problems × Optimal Balance Theory × Infosophy (Gösta Greimel)</div>
+</header>
+
+<main>
+  <section class="controls card">
+    <h2>Controls</h2>
+    <div class="grid">
+      <label>Reality Blend μ <input type="range" id="mu" min="0" max="3" step="0.01" value="1.2"></label>
+      <label>Reality Width σ <input type="range" id="sigma" min="0.1" max="2.5" step="0.01" value="0.65"></label>
+      <label>Tail (ν) <input type="range" id="nu" min="0.5" max="20" step="0.5" value="3"></label>
+      <label>α (rewards mass gap) <input type="range" id="alpha" min="0" max="2" step="0.05" value="1"></label>
+      <label>β (penalizes spread/cond) <input type="range" id="beta" min="0" max="2" step="0.05" value="0.6"></label>
+      <label>Regularizer λ (Madelung–NS) <input type="range" id="regularizer" min="0" max="0.5" step="0.005" value="0.05"></label>
+      <button id="randomize" class="btn">Randomize μ, σ</button>
+      <button id="reset" class="btn secondary">Reset</button>
+    </div>
+  </section>
+
+  <section class="overlay card">
+    <h2>Overlay • Infosophy (Gösta Greimel)</h2>
+    <div class="grid-ov">
+      <label><input type="checkbox" id="showOverlay" checked> Show overlay</label>
+      <label>Overlay α <input type="range" id="ovAlpha" min="0" max="1" step="0.02" value="0.85"></label>
+      <label>Mode
+        <select id="ovMode">
+          <option value="auto" selected>Auto (derived from spectra)</option>
+          <option value="manual">Manual (global multipliers)</option>
+        </select>
+      </label>
+      <label>D₁ <input id="d1Lbl" value="Truth"></label>
+      <label>D₂ <input id="d2Lbl" value="Harmony"></label>
+      <label>D₃ <input id="d3Lbl" value="Meaning"></label>
+      <label>D₄ <input id="d4Lbl" value="Value"></label>
+      <label class="when-manual">D₁× <input type="range" id="d1Mul" min="0" max="1" step="0.01" value="1"></label>
+      <label class="when-manual">D₂× <input type="range" id="d2Mul" min="0" max="1" step="0.01" value="1"></label>
+      <label class="when-manual">D₃× <input type="range" id="d3Mul" min="0" max="1" step="0.01" value="1"></label>
+      <label class="when-manual">D₄× <input type="range" id="d4Mul" min="0" max="1" step="0.01" value="1"></label>
+    </div>
+    <p class="hint">Rename the four labels to Gösta Greimel’s canonical Infosophy dimensions if you’d like.</p>
+  </section>
+
+  <section class="viz card">
+    <h2>Resonance Manifold</h2>
+    <canvas id="manifold" width="1200" height="560"></canvas>
+    <div class="legend" id="legendProblems">
+      {% for p in problems %}
+      <span class="chip" style="--c: {{p.color}}">{{p.title}}</span>
+      {% endfor %}
+    </div>
+    <div class="legend" id="legendDims">
+      <span class="chip dim" style="--c:#60a5fa" data-did="0">Truth</span>
+      <span class="chip dim" style="--c:#34d399" data-did="1">Harmony</span>
+      <span class="chip dim" style="--c:#f59e0b" data-did="2">Meaning</span>
+      <span class="chip dim" style="--c:#a78bfa" data-did="3">Value</span>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="card" id="operators">
+      <h2>Operators & Spectra</h2>
+      <div id="opTable"></div>
+    </div>
+    <div class="card" id="notes">
+      <h2>Formal Definitions</h2>
+      <details open>
+        <summary>OBT–Infosophy Mapping (auto)</summary>
+        <p>Auto overlay maps problem metrics → Infosophy dims:</p>
+        <ul>
+          <li><b>Truth</b> ≈ ↑gap & ↓conditioning.</li>
+          <li><b>Harmony</b> ≈ ↓spectral spread & ↑𝓑.</li>
+          <li><b>Meaning</b> ≈ mix of alignment density <i>t</i> and trace scale.</li>
+          <li><b>Value</b> ≈ normalized selection weight <i>w_norm</i>.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© OBT Resonance Lab • Flask + JS • Millennium Problems × OBT × Infosophy (Greimel)</div>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
